@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  real-estate-app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - JWT_SECRET=change-this-secret-in-production
+      - DATABASE_PATH=./database.sqlite
+    volumes:
+      - ./database.sqlite:/app/database.sqlite
+    restart: unless-stopped
+    container_name: real-estate-lien-lookup
+
